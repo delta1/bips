@@ -22,7 +22,7 @@ loops or recursion. Its denotational semantics are defined in Coq, and its opera
 semantics are given by an abstract machine called the Bit Machine. Because Simplicity is Turing
 incomplete, static analysis derives an upper bound on the computational resources that a program
 requires before the program runs. The language is still expressive enough to denote any function
-between its finite types.
+between any two Simplicity types.
 
 A TapSimplicity spend supplies the program and its witness values in the input witness stack. The
 spend is valid when the program's commitment matches the leaf, the program decodes and
