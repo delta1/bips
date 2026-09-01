@@ -130,7 +130,7 @@ Expressions form an abstract syntax tree, but identical subexpressions are share
 expression is transmitted and stored as a directed acyclic graph (DAG). Sharing is not observable
 in the semantics. It is a property of the representation, and it makes realistic programs compact.
 For example, the Simplicity SHA-256 block compression function has 3,274,442 nodes as a tree but
-only 1130 distinct nodes as a DAG.
+only 1,130 distinct nodes as a DAG.
 
 #### Commitment Merkle Root
 
@@ -231,7 +231,7 @@ Cost is measured in milli weight units (mWU). Every node contributes a fixed ove
 100 mWU. The `iden`, `word`, and `witness` nodes additionally contribute their bit size. The
 `comp` and `disconnect` nodes contribute the bit sizes of the intermediate types that they
 materialise. A jet contributes its tabulated cost in place of the cost of the expression that it
-replaces. The scale is normalised so that the `check_sig_verify` jet costs 50000 mWU. A `case`
+replaces. The scale is normalised so that the `check_sig_verify` jet costs 50,000 mWU. A `case`
 node takes the maximum of its two branches. The other combinators take the sum of their children.
 
 These analyses are recursive functions over the DAG, so their intermediate results are shared as
@@ -351,9 +351,9 @@ Independently of `budget`, an implementation enforces:
 
 | constant      | value       | meaning                                                      |
 | :------------ | :---------- | :----------------------------------------------------------- |
-| `DAG_LEN_MAX` | `8 000 000` | maximum number of nodes in the decoded DAG                   |
-| `CELLS_MAX`   | `5 242 880` | maximum number of Bit Machine cells the analysis may require |
-| `BUDGET_MAX`  | `4 000 050` | maximum effective budget, in WU                              |
+| `DAG_LEN_MAX` | `8,000,000` | maximum number of nodes in the decoded DAG                   |
+| `CELLS_MAX`   | `5,242,880` | maximum number of Bit Machine cells the analysis may require |
+| `BUDGET_MAX`  | `4,000,050` | maximum effective budget, in WU                              |
 
 A `budget` computed above `BUDGET_MAX` is clamped to `BUDGET_MAX`. This is not an error. A witness
 large enough to reach that clamp already exceeds the standard transaction weight limit.
@@ -576,7 +576,7 @@ The Bitcoin integration:
 
 Test vectors are not yet prepared for this document. They are required before it can be advanced
 to Complete. They are expected to cover, at a minimum: the witness stack shape rules; the budget
-and padding minimality boundary cases, which include the compact-size boundaries at 253 and 65536
+and padding minimality boundary cases, which include the compact-size boundaries at 253 and 65,536
 bytes of padding; decoding failures for each rejected codeword and each malformed bit stream; the
 CMR mismatch case; type inference failures and non-`1 ⊢ 1` roots; unpruned programs and unshared
 subexpressions; and a set of complete spends that exercise the Bitcoin jets.
