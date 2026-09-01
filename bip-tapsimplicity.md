@@ -534,11 +534,6 @@ their hashes, so validators never decode, type-check, or analyse branches that c
 Maximal sharing transmits each distinct subexpression once, so a program cannot be inflated with
 redundant duplicate nodes, and the DAG size remains an accurate measure of the work required.
 
-**Why the annotated Merkle root is not checked.** The evaluator can optionally verify a supplied
-annotated Merkle root, which is a Merkle root that also commits to inferred types. It is useful to
-tooling, but it adds no security to consensus validation, because the CMR check and type inference
-already determine the program. It is therefore not part of these rules.
-
 **Jets and future changes.** New _functionality_ does not require a consensus change. It is
 written as a Simplicity program by whoever needs it. A new _jet_, by contrast, does change
 consensus, because it introduces a new codeword and a new cost. Such a change is narrower than a
