@@ -503,7 +503,7 @@ so adoption does not require a choice between them.
 
 **Why `0xbe`.** Leaf versions must be even, because the low bit is the parity bit of the output
 key. They must not be `0x50`, which is reserved as the annex tag. `0xbe` satisfies both
-constraints, and also matches the value used in [Elements](https://github.com/ElementsProject/elements/blob/b7fc5d080a7e9ccc0ef48c3ba11db243e794bdb0/src/script/interpreter.h#L282).
+constraints, and also matches the value used in [Elements][elements].
 
 **Why the CMR goes in the script field.** The 32-byte CMR is placed where Tapscript places its
 script. Therefore the leaf hash, the Merkle path, and the taproot commitment are computed by the
@@ -598,6 +598,7 @@ This document is licensed under the [3-Clause BSD License](https://opensource.or
 
 [simplicity-paper]: https://blockstream.com/simplicity.pdf
 [simplicity-tr]: https://github.com/BlockstreamResearch/simplicity/blob/pdf/Simplicity-TR.pdf
+[elements]: https://github.com/ElementsProject/elements/blob/b7fc5d080a7e9ccc0ef48c3ba11db243e794bdb0/src/script/interpreter.h#L282
 [liquid]: https://liquid.net
 [inquisition]: https://github.com/bitcoin-inquisition/bitcoin
 [binana]: https://github.com/bitcoin-inquisition/binana/pull/22
