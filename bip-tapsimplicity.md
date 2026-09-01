@@ -400,11 +400,9 @@ spend is valid if and only if every step below succeeds.
    any whole byte remains unconsumed, or if the final partial byte is padded with any bit other
    than zero.
 
-9. **Sharing.** Compute the identity hash of every node, including hidden nodes. The identity
-   hash is a Merkle root that, unlike the CMR, also commits to inferred types and to witness
-   values, so two nodes share one exactly when they denote the same subexpression at the same
-   type with the same witness data. No two nodes may share an identity hash: a program whose
-   subexpressions are not maximally shared is invalid.
+9. **Sharing.** Compute the identity hash of every node, including hidden nodes. No two nodes
+   may share an identity hash: a program whose subexpressions are not maximally shared is
+   invalid.
 
 10. **Static analysis.** Compute the memory and cost bounds. The spend is invalid if the cell
     bound exceeds `CELLS_MAX`, if `cost > budget × 1000`, or if `cost ≤ minCost × 1000`.
