@@ -275,7 +275,7 @@ makes the spend invalid. The items are named from the top of the stack downwards
 | position          | name      | contents                                    |
 | :---------------- | :-------- | :------------------------------------------ |
 | top               | `program` | the serialised Simplicity DAG               |
-| next              | `witness` | the serialised witness values, in DAG order |
+| second            | `witness` | the serialised witness values, in DAG order |
 | bottom (optional) | `padding` | zero or more `0x00` bytes                   |
 
 For a spend without padding the full input witness stack is therefore:
