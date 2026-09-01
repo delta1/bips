@@ -583,6 +583,9 @@ subexpressions; and a set of complete spends that exercise the Bitcoin jets.
 
 ## Changelog
 
+- **0.1.1** (2026-09-01):
+  - Address first-round review comments from apoelstra and schoen.
+
 - **0.1.0** (2026-08-07):
   - Initial draft.
 
