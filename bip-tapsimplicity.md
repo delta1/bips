@@ -516,12 +516,17 @@ rule unchanged. This keeps the cost of a Simplicity spend to validators proporti
 to the spender, and it avoids a second, independent notion of computational cost in the fee
 market.
 
-**Why padding is used, and why it must be minimal.** The cost of a program is not always
-proportional to the size of its witness. A compact program can be expensive, and a large program
-can be cheap. Padding lets a spender add budget explicitly. The `minCost` lower bound requires the
-padding to be minimal, so a spender cannot pad arbitrarily. For a given program cost, exactly one
-padding length is accepted. Therefore the fee paid is proportional to the work requested, and a
-maximum-budget spend cannot be constructed more cheaply than by payment for it.
+**Why padding is used, why it must be minimal, and why it must be all zeros.** A program's cost
+is not always proportional to the size of its witness: a compact program can be expensive, and a
+large program can be cheap. The budget derives from the size of the witness, because that is what
+the fee market prices, so a spender who needs more budget must add witness bytes. Padding adds
+those bytes explicitly. The `minCost` lower bound then makes the padding length a function of the
+program's cost, so padding is not arbitrary: for a given program cost, exactly one padding length
+is accepted, and the fee paid is proportional to the work requested. Padding bytes must be zero
+so that the padding item carries no information and cannot serve as a covert data channel.
+Changing the transaction weight computation for Simplicity spends was considered, but it would
+give Simplicity its own weight rule and hence its own corner of the fee market. Padding reuses
+the existing rule unchanged.
 
 **Why pruning is mandatory.** The rule that every non-hidden node must execute, and that both
 branches of every genuine `case` must be taken, forces the transmitted program to be exactly the
