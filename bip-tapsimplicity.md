@@ -377,8 +377,8 @@ spend is valid if and only if every step below succeeds.
    `tappath_hash`, and `tap_env_hash` values that the corresponding jets expose, as defined by
    the Simplicity specification.
 
-5. **Decoding.** Decode `program` as a length-prefixed Simplicity DAG (see
-   [Encoding](#encoding)). The spend is invalid if:
+5. **Decoding.** Decode `program` as specified in [Encoding](#encoding). The spend is invalid
+   if:
    - the bit stream ends prematurely, has trailing bytes beyond the final partial byte, or its
      final partial byte is padded with any bit other than zero;
    - a `fail` codeword or a reserved codeword is encountered;
