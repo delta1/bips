@@ -227,12 +227,14 @@ that computes this measure over the DAG also gives, before execution, an upper b
 - the number of cells required across both frame stacks (memory), and
 - an abstract _cost_ (time).
 
-Cost is measured in milli weight units (mWU). Every node contributes a fixed overhead of
-100 mWU. The `iden`, `word`, and `witness` nodes additionally contribute their bit size. The
-`comp` and `disconnect` nodes contribute the bit sizes of the intermediate types that they
-materialise. A jet contributes its tabulated cost in place of the cost of the expression that it
-replaces. The scale is normalised so that the `check_sig_verify` jet costs 50,000 mWU. A `case`
-node takes the maximum of its two branches. The other combinators take the sum of their children.
+Cost is measured in milli weight units (mWU). Every non-hidden node contributes a fixed overhead
+of 100 mWU; a hidden node contributes nothing. The `iden`, `word`, and `witness` nodes
+additionally contribute their bit size. The `comp` and `disconnect` nodes contribute the bit
+sizes of the intermediate types that they materialise. A jet contributes its tabulated cost in
+place of the cost of the expression that it replaces. The scale is normalised so that the
+`check_sig_verify` jet costs 50,000 mWU. A `case`, `assertl`, or `assertr` node takes the
+maximum of its two branches; because a hidden branch costs zero, an assertion's cost is the cost
+of its live branch. The other combinators take the sum of their children.
 
 These analyses are recursive functions over the DAG, so their intermediate results are shared as
 the DAG is, and their running time is proportional to the size of the DAG, not to the size of the
