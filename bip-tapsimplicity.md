@@ -32,7 +32,7 @@ of the witness, and evaluation completes without an assertion failure.
 ## Motivation
 
 Simplicity is specifically designed as an alternate scripting system for Bitcoin. Instead of
-adding operations to script one at a time, it defines a small set of combinators with formal
+adding operations to Script one at a time, it defines a small set of combinators with formal
 semantics. Any finitary function can be built from these combinators. Once this general-purpose
 foundation is in consensus, functionality that would otherwise require a new opcode, and a new
 soft fork, can be written directly as a Simplicity program by the parties who need it, without
