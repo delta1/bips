@@ -599,6 +599,3 @@ This document is licensed under the [3-Clause BSD License](https://opensource.or
 [simplicity-paper]: https://blockstream.com/simplicity.pdf
 [simplicity-tr]: https://github.com/BlockstreamResearch/simplicity/blob/pdf/Simplicity-TR.pdf
 [elements]: https://github.com/ElementsProject/elements/blob/b7fc5d080a7e9ccc0ef48c3ba11db243e794bdb0/src/script/interpreter.h#L282
-[liquid]: https://liquid.net
-[inquisition]: https://github.com/bitcoin-inquisition/bitcoin
-[binana]: https://github.com/bitcoin-inquisition/binana/pull/22
