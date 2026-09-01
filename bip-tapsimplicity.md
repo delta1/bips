@@ -540,14 +540,12 @@ their hashes, so validators never decode, type-check, or analyse branches that c
 Maximal sharing transmits each distinct subexpression once, so a program cannot be inflated with
 redundant duplicate nodes, and the DAG size remains an accurate measure of the work required.
 
-**Jets and future changes.** New _functionality_ does not require a consensus change. It is
-written as a Simplicity program by whoever needs it. A new _jet_, by contrast, does change
-consensus, because it introduces a new codeword and a new cost. Such a change is narrower than a
-new opcode. The behaviour of a jet is fully determined by the Simplicity expression that it
-replaces, which is already valid and already has semantics. Review therefore concerns the
-correctness of the native implementation and the fairness of its cost, not the merits of a new
-capability. This proposal fixes the jet set to the one defined by the reference implementation.
-Any extension is a separate proposal.
+**Jets and future changes.** A new _jet_ changes consensus, because it introduces a new codeword
+and a new cost. Such a change is narrower than a new opcode. The behaviour of a jet is fully
+determined by the Simplicity expression that it replaces, which is already valid and already has
+semantics. Review therefore concerns the correctness of the implementation and the fairness of
+its cost, not the merits of a new capability. This proposal fixes the jet set to the one defined
+by the reference implementation. Any extension is a separate proposal.
 
 **Why the original `sighash` primitive is not used.** The 2017 paper introduced a single
 `sighash` combinator that returns a digest selected by a SigHash type. The deployed language
