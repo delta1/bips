@@ -457,9 +457,7 @@ It begins with a version number and a node count, each encoded as a positive int
 that many node encodings. The version number is fed into
 the tag of the root node's CMR, so that future versions of the encoding — in particular new jet
 sets — yield distinct commitments. This document defines version 0. Positive integers are encoded
-self-delimitingly: `decodeUptoMaxInt` reads one bit; if
-it is `0` the value is `1`; otherwise it reads a length `n` in the range 1–30 using the same
-scheme applied to values up to 65535, then reads `n` bits `r` and yields `2ⁿ + r`.
+with `decodeUptoMaxInt`, a prefix-free scheme defined in the Simplicity technical report.
 
 Each node begins with one bit. If it is `0`, a binary prefix of four or five bits identifies the
 combinator, followed by its child references. Each child reference is a positive integer `k`, and
