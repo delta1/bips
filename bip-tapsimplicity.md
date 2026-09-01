@@ -530,10 +530,8 @@ the existing rule unchanged.
 
 **Why pruning is mandatory.** The rule that every non-hidden node must execute, and that both
 branches of every genuine `case` must be taken, forces the transmitted program to be exactly the
-pruned program that the spend uses. Without this rule, a spender could pay for a small witness
-while it commits to a program whose analysis is dominated by branches that never run. The spender
-could also pad transactions with dead code that validators must still decode, type-check, and
-analyse.
+pruned program that the spend uses. Without this rule, a spender could bloat the transaction with
+branches that never run, and validators would still have to decode, type-check, and analyse them.
 
 **Why maximal sharing is required.** Two nodes with the same identity hash denote the same
 subexpression at the same type. If duplicates were permitted, a witness could be inflated with
