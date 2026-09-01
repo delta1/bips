@@ -449,8 +449,11 @@ committed public key for that digest. This reproduces the effect of `OP_CHECKSIG
 ### Encoding
 
 `program` is a bit stream, most significant bit first, padded to a byte boundary with zero bits.
-It begins with a positive integer giving the number of nodes, followed by that many node
-encodings. Positive integers are encoded self-delimitingly: `decodeUptoMaxInt` reads one bit; if
+It begins with a version number, encoded as a positive integer, followed by a positive integer
+giving the number of nodes, followed by that many node encodings. The version number is fed into
+the tag of the root node's CMR, so that future versions of the encoding — in particular new jet
+sets — yield distinct commitments. This document defines version 0. Positive integers are encoded
+self-delimitingly: `decodeUptoMaxInt` reads one bit; if
 it is `0` the value is `1`; otherwise it reads a length `n` in the range 1–30 using the same
 scheme applied to values up to 65535, then reads `n` bits `r` and yields `2ⁿ + r`.
 
