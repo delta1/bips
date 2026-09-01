@@ -415,7 +415,7 @@ spend is valid if and only if every step below succeeds.
     branches. Together these require that the transmitted program is exactly the pruned program
     that the spend actually uses.
 
-A spend that passes every step is valid. Steps 5 through 12 are the operation of the Simplicity
+A spend that passes every step is valid. Steps 5 through 12 are performed by the Simplicity
 evaluator. The reference implementation reports a distinct error code for each failure.
 Implementations can surface this code, but it has no consensus significance.
 
