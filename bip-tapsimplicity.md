@@ -452,6 +452,16 @@ Signature-checking programs are built from these parts. A program computes a dig
 example, `sig_all_hash`, and asserts that a `witness`-supplied signature verifies against a
 committed public key for that digest. This reproduces the effect of `OP_CHECKSIGVERIFY`.
 
+### Bitcoin jets
+
+The Bitcoin jets are the application-specific jets of this proposal. There are 60 of them,
+covering the transaction fields, per-input and per-output fields, aggregate values and hashes,
+Taproot spending data, and time locks listed above. The full list, with each jet's encoding code,
+Simplicity type, and tabulated cost, is given in
+[bip-tapsimplicity/bitcoin-jets.md](bip-tapsimplicity/bitcoin-jets.md). That document is a
+reference for implementers; the normative definitions of the jets remain the Simplicity technical
+report and the reference implementation.
+
 ### Encoding
 
 `program` is a bit stream, most significant bit first, padded to a byte boundary with zero bits.
