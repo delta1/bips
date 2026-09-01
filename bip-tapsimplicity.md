@@ -528,16 +528,11 @@ Changing the transaction weight computation for Simplicity spends was considered
 give Simplicity its own weight rule and hence its own corner of the fee market. Padding reuses
 the existing rule unchanged.
 
-**Why pruning is mandatory.** The rule that every non-hidden node must execute, and that both
-branches of every genuine `case` must be taken, forces the transmitted program to be exactly the
-pruned program that the spend uses. Without this rule, a spender could bloat the transaction with
-branches that never run, and validators would still have to decode, type-check, and analyse them.
-
-**Why maximal sharing is required.** Two nodes with the same identity hash denote the same
-subexpression at the same type. If duplicates were permitted, a witness could be inflated with
-redundant nodes, and the same program could have many valid encodings. The rejection of
-duplicates gives each program a single canonical serialisation and keeps the DAG size an accurate
-measure of the work required.
+**Why pruning and maximal sharing are required.** Both rules give each program a single canonical
+encoding, and make that encoding as compact as possible. Pruning replaces untaken branches by
+their hashes, so validators never decode, type-check, or analyse branches that cannot run.
+Maximal sharing transmits each distinct subexpression once, so a program cannot be inflated with
+redundant duplicate nodes, and the DAG size remains an accurate measure of the work required.
 
 **Why the annotated Merkle root is not checked.** The evaluator can optionally verify a supplied
 annotated Merkle root, which is a Merkle root that also commits to inferred types. It is useful to
