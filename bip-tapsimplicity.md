@@ -547,12 +547,6 @@ semantics. Review therefore concerns the correctness of the implementation and t
 its cost, not the merits of a new capability. This proposal fixes the jet set to the one defined
 by the reference implementation. Any extension is a separate proposal.
 
-**Why the original `sighash` primitive is not used.** The 2017 paper introduced a single
-`sighash` combinator that returns a digest selected by a SigHash type. The deployed language
-instead exposes transaction data through a family of jets. This lets a program commit to exactly
-the fields it needs, as covenants and signature-from-stack constructions require, instead of to
-one of a fixed set of digests.
-
 ## Backward Compatibility
 
 TapSimplicity is a soft fork. Under BIP-341, a Taproot script path spend with an unrecognised leaf
