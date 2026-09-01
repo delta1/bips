@@ -457,27 +457,26 @@ self-delimitingly: `decodeUptoMaxInt` reads one bit; if
 it is `0` the value is `1`; otherwise it reads a length `n` in the range 1–30 using the same
 scheme applied to values up to 65535, then reads `n` bits `r` and yields `2ⁿ + r`.
 
-Each node begins with one bit. If it is `0`, a two-bit `code` follows, then a `subcode` of two
-bits when `code < 3` and one bit otherwise, then `2 − code` child references. Each child
-reference is a positive integer `k`, and denotes node `i − k`, where `i` is the index of the node
-being decoded.
+Each node begins with one bit. If it is `0`, a binary prefix of four or five bits identifies the
+combinator, followed by its child references. Each child reference is a positive integer `k`, and
+denotes node `i − k`, where `i` is the index of the node being decoded.
 
-| `code` | `subcode` | children | node                                                                       |
-| :----- | :-------- | :------- | :------------------------------------------------------------------------- |
-| 0      | 0         | 2        | `comp`                                                                     |
-| 0      | 1         | 2        | `case`; `assertr` if the first child is hidden, `assertl` if the second is |
-| 0      | 2         | 2        | `pair`                                                                     |
-| 0      | 3         | 2        | `disconnect`                                                               |
-| 1      | 0         | 1        | `injl`                                                                     |
-| 1      | 1         | 1        | `injr`                                                                     |
-| 1      | 2         | 1        | `take`                                                                     |
-| 1      | 3         | 1        | `drop`                                                                     |
-| 2      | 0         | 0        | `iden`                                                                     |
-| 2      | 1         | 0        | `unit`                                                                     |
-| 2      | 2         | 0        | `fail` — invalid at consensus                                              |
-| 2      | 3         | 0        | reserved — invalid                                                         |
-| 3      | 0         | 0        | `hidden`, followed by a 256-bit CMR                                        |
-| 3      | 1         | 0        | `witness`                                                                  |
+| prefix | children | node                                                                       |
+| :----- | :------- | :------------------------------------------------------------------------- |
+| `00000` | 2       | `comp`                                                                     |
+| `00001` | 2       | `case`; `assertr` if the first child is hidden, `assertl` if the second is |
+| `00010` | 2       | `pair`                                                                     |
+| `00011` | 2       | `disconnect`                                                               |
+| `00100` | 1       | `injl`                                                                     |
+| `00101` | 1       | `injr`                                                                     |
+| `00110` | 1       | `take`                                                                     |
+| `00111` | 1       | `drop`                                                                     |
+| `01000` | 0       | `iden`                                                                     |
+| `01001` | 0       | `unit`                                                                     |
+| `01010` | 0       | `fail` — invalid at consensus                                              |
+| `01011` | 0       | reserved — invalid                                                         |
+| `0110`  | 0       | `hidden`, followed by a 256-bit CMR                                        |
+| `0111`  | 0       | `witness`                                                                  |
 
 If the first bit is `1`, a second bit distinguishes a word (`0`) from a jet (`1`). A word encodes
 a depth `d` in the range 1–32 as a positive integer, followed by `2^(d−1)` bits of value, and
