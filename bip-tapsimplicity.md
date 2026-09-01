@@ -39,7 +39,7 @@ soft fork, can be written directly as a Simplicity program by the parties who ne
 further changes to the consensus rules. Consensus then concerns the quality and versions of the
 interpreter, not the merits of each individual feature.
 
-These properties make this practical:
+The following properties make Simplicity practical:
 
 - **Static resource bounds.** Simplicity has no loops or unbounded recursion, so an upper bound
   on the time and memory that an evaluation can consume is computed from the structure of the
