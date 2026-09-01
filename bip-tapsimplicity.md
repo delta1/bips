@@ -191,11 +191,11 @@ Two further node kinds appear only in the DAG representation:
 - A **word** node is a constant `2ⁿ` value of the form `scribe(v) : 1 ⊢ 2ⁿ`, where `n` is a
   power of two up to `2³¹`. It is encoded compactly instead of as a tree of `injl`, `injr`, and
   `pair`.
-- A **jet** is a distinguished expression that an implementation recognises by its CMR and
-  evaluates with native code instead of by traversal of the expression. A jet is by definition
-  equal to the Simplicity expression that it replaces. It cannot introduce new behaviour, it is
-  transparent to reasoning about programs, and it changes only the cost of evaluation, not the
-  semantics of the language.
+- A **jet** is a special node whose semantics are specified in Simplicity — together with
+  primitives, which allow transaction introspection — and which is implemented in C. Using a
+  formally verified C compiler (CompCert), a jet's implementation can be proved functionally
+  equivalent (equal on all inputs) to its specification. A jet therefore changes only the cost
+  of evaluation, not the semantics of the language.
 
 #### Delegation
 
