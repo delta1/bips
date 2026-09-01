@@ -54,8 +54,8 @@ These properties make this practical:
   transmitted once. This limits the on-chain size of large programs and reveals only the branch
   that is taken.
 - **Jets.** Common subexpressions are recognised by their Merkle root and evaluated by verified
-  native code instead of by traversal of the combinators. A jet is by definition equal to the
-  expression it replaces, so it changes only the cost of evaluation, not the meaning of a program.
+  native code instead of by traversal of the combinators. A jet's semantics are specified in
+  Simplicity, so it changes only the cost of evaluation, not the meaning of a program.
   This keeps a general-purpose language practical to validate at scale, because expensive
   primitives such as hashing and signature verification run at native speed.
 
