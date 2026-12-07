@@ -8,7 +8,7 @@ This is a reference table for implementers. It is not the normative definition. 
 semantics, Merkle roots, and implementations of these jets are defined by the [Simplicity
 technical report][simplicity-tr] and the reference implementation; this table is generated from
 [decodeBitcoinJets.inc][decode], [bitcoinJets.c][jets-c], and [primitiveJetNode.inc][nodes] at
-commit `master`.
+commit `a5ce00c`.
 
 ## Conventions
 
@@ -121,6 +121,6 @@ Jets that expose individual fields of the spending transaction and of the Taproo
   program recompute Taproot commitments, which is required for covenant-style constructions.
 
 [simplicity-tr]: https://github.com/BlockstreamResearch/simplicity/blob/pdf/Simplicity-TR.pdf
-[decode]: https://github.com/BlockstreamResearch/simplicity/blob/master/C/bitcoin/decodeBitcoinJets.inc
-[jets-c]: https://github.com/BlockstreamResearch/simplicity/blob/master/C/bitcoin/bitcoinJets.c
-[nodes]: https://github.com/BlockstreamResearch/simplicity/blob/master/C/bitcoin/primitiveJetNode.inc
+[decode]: https://github.com/BlockstreamResearch/simplicity/blob/a5ce00ccc542cba5afe8aaaa1d898280925646eb/C/bitcoin/decodeBitcoinJets.inc
+[jets-c]: https://github.com/BlockstreamResearch/simplicity/blob/a5ce00ccc542cba5afe8aaaa1d898280925646eb/C/bitcoin/bitcoinJets.c
+[nodes]: https://github.com/BlockstreamResearch/simplicity/blob/a5ce00ccc542cba5afe8aaaa1d898280925646eb/C/bitcoin/primitiveJetNode.inc
