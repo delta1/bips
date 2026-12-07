@@ -13,7 +13,8 @@ commit `master`.
 ## Conventions
 
 - **code** is the jet's position in the Bitcoin jet table. At consensus a jet is encoded as a
-  sequence of positive integers indexing these tables, as described in the
+  1-bit selector (`0` for core jets, `1` for Bitcoin jets) followed by a sequence of positive
+  integers indexing the corresponding table, as described in the
   [Encoding](../bip-tapsimplicity.md#encoding) section of the BIP.
 - **type** is the Simplicity type of the jet, `source ⊢ target`. `ONE` is the unit type,
   `TWO^n` is the type of `n`-bit words, `×` is the product type, and `S T` is the option type
