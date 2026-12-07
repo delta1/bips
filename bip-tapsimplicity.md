@@ -493,7 +493,8 @@ denotes node `i − k`, where `i` is the index of the node being decoded.
 
 If the first bit is `1`, a second bit distinguishes a word (`0`) from a jet (`1`). A word encodes
 a depth `d` in the range 1–32 as a positive integer, followed by `2^(d−1)` bits of value, and
-denotes `scribe(v) : 1 ⊢ 2^(2^(d−1))`. A jet begins with a 1-bit selector (`0` for core jets, `1`
+denotes `scribe(v) : 1 ⊢ 2^(2^(d−1))` (for example, `d = 1` is a 1-bit word `2¹`, and `d = 9` is
+a 256-bit word `2²⁵⁶`). A jet begins with a 1-bit selector (`0` for core jets, `1`
 for Bitcoin jets), followed by a sequence of positive integers indexing the corresponding jet
 table; the tables of core jets and Bitcoin jets are given by the reference implementation.
 
