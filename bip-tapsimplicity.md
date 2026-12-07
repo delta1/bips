@@ -558,8 +558,9 @@ by the reference implementation. Any extension is a separate proposal.
 
 TapSimplicity is a soft fork. Under BIP-341, a Taproot script path spend with an unrecognised leaf
 version succeeds unconditionally. Nodes that do not implement these rules therefore accept
-TapSimplicity spends without evaluation of them, and stay in consensus with nodes that do. No
-existing script, address, or transaction changes meaning.
+TapSimplicity spends without evaluation of them, and stay in consensus with nodes that do. Only
+spends using the previously undefined leaf version `0xbe` with a 32-byte script are restricted; no
+other script, address, or transaction changes meaning.
 
 Wallets that do not implement Simplicity are unaffected. They cannot construct or recognise a
 TapSimplicity leaf, but the Taproot outputs that contain one are ordinary P2TR outputs, and any
