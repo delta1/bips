@@ -465,11 +465,9 @@ report and the reference implementation.
 ### Encoding
 
 `program` is a bit stream, most significant bit first, padded to a byte boundary with zero bits.
-It begins with a version number and a node count, each encoded as a positive integer, followed by
-that many node encodings. The version number is fed into
-the tag of the root node's CMR, so that future versions of the encoding — in particular new jet
-sets — yield distinct commitments. This document defines version 0. Positive integers are encoded
-with `decodeUptoMaxInt`, a prefix-free scheme defined in the Simplicity technical report.
+It begins with a node count encoded as a positive integer, followed by that many node encodings.
+Positive integers are encoded with `decodeUptoMaxInt`, a prefix-free scheme defined in the
+Simplicity technical report.
 
 Each node begins with one bit. If it is `0`, a binary prefix of four or five bits identifies the
 combinator, followed by its child references. Each child reference is a positive integer `k`, and
