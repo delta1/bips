@@ -66,8 +66,9 @@ The following properties make Simplicity practical:
 This section introduces the language only as much as is necessary to state the consensus rules.
 The normative definition of Simplicity's semantics, Merkle roots, serialisation, and jets is the
 [Simplicity technical report][simplicity-tr] together with the Coq, Haskell, and C sources of the
-[reference implementation](#reference-implementation); the mWU cost model and resource limits are
-normatively defined by this document and the reference implementation.
+[reference implementation](#reference-implementation) at commit `a5ce00c`; where those sources
+disagree, the C consensus implementation governs. The mWU cost model and resource limits are
+normatively defined by this document and the C reference implementation.
 
 #### Types
 
