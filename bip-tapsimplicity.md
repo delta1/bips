@@ -478,14 +478,17 @@ It begins with a node count encoded as a positive integer, followed by that many
 Positive integers are encoded with `decodeUptoMaxInt`, a prefix-free scheme defined in the
 Simplicity technical report.
 
-Each node begins with one bit. If it is `0`, a binary prefix of four or five bits identifies the
-combinator, followed by its child references. Each child reference is a positive integer `k`, and
-denotes node `i − k`, where `i` is the index of the node being decoded.
+Each node begins with one bit. If it is `0`, a four- or five-bit prefix **including that leading
+`0`** identifies the combinator (as listed in the table below), followed by its child references
+in left-to-right order. Each child reference is a positive integer `k`, and denotes node `i − k`,
+where `i` is the index of the node being decoded. Nodes **MUST** appear in canonical depth-first
+postorder (left child before right child, each shared subexpression emitted on its first visit,
+with the root last).
 
-| prefix | children | node                                                                       |
-| :----- | :------- | :------------------------------------------------------------------------- |
-| `00000` | 2       | `comp`                                                                     |
-| `00001` | 2       | `case`; `assertr` if the first child is hidden, `assertl` if the second is |
+| prefix | children | node                                                                                         |
+| :----- | :------- | :------------------------------------------------------------------------------------------- |
+| `00000` | 2       | `comp`                                                                                       |
+| `00001` | 2       | `case`; `assertr` if the first child is hidden, `assertl` if the second is; invalid if both  |
 | `00010` | 2       | `pair`                                                                     |
 | `00011` | 2       | `disconnect`                                                               |
 | `00100` | 1       | `injl`                                                                     |
