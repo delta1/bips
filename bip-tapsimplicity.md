@@ -232,12 +232,15 @@ that computes this measure over the DAG also gives, before execution, an upper b
 
 Cost is measured in milli weight units (mWU). Every non-hidden node contributes a fixed overhead
 of 100 mWU; a hidden node contributes nothing. The `iden`, `word`, and `witness` nodes
-additionally contribute their bit size. The `comp` and `disconnect` nodes contribute the bit
-sizes of the intermediate types that they materialise. A jet contributes its tabulated cost in
-place of the cost of the expression that it replaces. The scale is normalised so that the
-`check_sig_verify` jet costs 50,000 mWU. A `case`, `assertl`, or `assertr` node takes the
-maximum of its two branches; because a hidden branch costs zero, an assertion's cost is the cost
-of its live branch. The other combinators take the sum of their children.
+additionally contribute their Bit Machine bit size. A `comp` node additionally contributes the Bit
+Machine bit size of its intermediate type `B`, and `disconnect s t` (with `s : 2²⁵⁶ × A ⊢ B × C`
+and `t : C ⊢ D`) costs `100 + cost(s) + cost(t) + 2 × bitsize(2²⁵⁶ × A) + bitsize(B × C) +
+bitsize(B)`, where `bitsize` is the Bit Machine width of the type. A jet contributes its tabulated
+cost plus the 100 mWU node overhead in place of the cost of the expression that it replaces; the
+scale is normalised so that `check_sig_verify` has a tabulated cost of 50,000 mWU (50,100 mWU
+including overhead). A `case`, `assertl`, or `assertr` node takes `100` plus the maximum of its
+two branches; because a hidden branch costs zero, an assertion's cost is `100 + cost(live)` mWU.
+The other combinators take `100` plus the sum of their children.
 
 These analyses are recursive functions over the DAG, so their intermediate results are shared as
 the DAG is, and their running time is proportional to the size of the DAG, not to the size of the
