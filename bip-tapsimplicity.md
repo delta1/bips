@@ -447,8 +447,11 @@ jets fall into these groups:
   `tappath_hash`, `tap_env_hash`, and the `build_tapleaf_simplicity`, `build_tapbranch`, and
   `build_taptweak` constructors.
 - **Time locks:** `tx_is_final`, `tx_lock_height`, `tx_lock_time`, `tx_lock_distance`,
-  `tx_lock_duration`, and the corresponding `check_lock_*` assertions implementing BIP-65 and
-  BIP-112 semantics.
+  `tx_lock_duration`, and the corresponding `check_lock_*` assertions. Each `check_lock_*(x)`
+  checks unsigned `x ≤ tx_lock_*()` (so `nSequence == 0xffffffff` accepts `0`, unlike BIP-65
+  `OP_CHECKLOCKTIMEVERIFY` and BIP-112 `OP_CHECKSEQUENCEVERIFY`, which both reject it). Per the C
+  reference implementation, `tx_lock_distance` and `tx_lock_duration` inspect the current input's
+  sequence number (rather than taking the maximum across all inputs as in the technical report).
 
 These are in addition to the application-independent core jets, which cover word arithmetic,
 comparison and bitwise operations from 1 to 64 bits and 256-bit arithmetic, SHA-256, secp256k1

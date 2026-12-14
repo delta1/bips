@@ -59,7 +59,11 @@ Jets that commit to a hash over part of the transaction or its environment.
 
 ## Time locks
 
-BIP-65 and BIP-112 style lock-time assertions (`check_lock_*`), and the raw lock-time values.
+Lock-time assertions (`check_lock_*`), and the raw lock-time values. Each `check_lock_*(x)`
+checks unsigned `x ≤ tx_lock_*()` (so `nSequence == 0xffffffff` accepts `0`, unlike BIP-65 and
+BIP-112, which both reject it). `tx_lock_distance` and `tx_lock_duration` inspect the current
+input's sequence number (per the C and Haskell reference implementation, rather than the
+technical report's max-over-inputs rule).
 
 | code  | jet                    | type                | cost (mWU) |
 | :---- | :--------------------- | :------------------ | ---------: |
