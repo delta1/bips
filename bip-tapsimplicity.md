@@ -142,7 +142,8 @@ by a recursive hash of its syntax tree with the SHA-256 block compression functi
 256-bit _Commitment Merkle Root_ (CMR), written `#(t)`. Each kind of node has a tag that supplies
 the initial value of its hash. The CMR of a node is computed from its tag and the CMRs of its
 children. Because the CMR is defined structurally, intermediate results are shared as the DAG is.
-The CMR does not commit to the types of the expression.
+For core combinators, the CMR does not commit to the types of the expression (`jet` and `word`
+CMRs are exceptions, committing to their typed identity hash and word width respectively).
 
 A second recursive hash, the _identity hash_, additionally commits to the inferred types and to
 witness values. The identity hash is used by the sharing check of the validation algorithm
