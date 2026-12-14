@@ -513,10 +513,11 @@ for Bitcoin jets), followed by a sequence of positive integers indexing the corr
 table; the tables of core jets and Bitcoin jets are given by the reference implementation.
 
 `witness` is a separate bit stream that contains the witness values in DAG order. Each value is
-encoded according to its inferred type: a value of `A + B` is a tag bit followed by the encoding
-of the selected side, a value of `A × B` is the encoding of its components in order, and a value
-of `1` is empty. Both streams are padded to a byte boundary with zero bits, and both **MUST** be
-consumed exactly.
+encoded according to its inferred type: a value of `A + B` is a tag bit (`0` for left `σᴸ`, `1`
+for right `σᴿ`) followed by the encoding of the selected side, a value of `A × B` is the encoding
+of its components in order, and a value of `1` is empty. Both `program` and `witness` bit streams
+are read most significant bit first within each byte, padded to a byte boundary with zero bits,
+and **MUST** be consumed exactly.
 
 ## Rationale
 
