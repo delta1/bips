@@ -441,8 +441,10 @@ jets fall into these groups:
 - **Aggregate values:** total input value, total output value, fee.
 - **Aggregate hashes:** hashes over outputs, inputs, spent outputs, sequences, annexes, and
   scriptSigs, plus `sig_all_hash`, which is
-  `SHA256(tx_hash || tap_env_hash || current_index)` and so commits to the whole transaction, the
-  current input's taproot environment, and which input is being spent.
+  `SHA256(tx_hash || tap_env_hash || BE32(current_index))` and commits to the transaction version,
+  lock time, inputs (outpoints, sequences, and `0x50`-stripped annex hashes), outputs, spent
+  UTXOs, the current input's taproot environment, and which input is being spent, while excluding
+  `scriptSig`s and other witness data.
 - **Taproot data:** leaf version, script CMR, internal key, path, `tapleaf_hash`,
   `tappath_hash`, `tap_env_hash`, and the `build_tapleaf_simplicity`, `build_tapbranch`, and
   `build_taptweak` constructors.

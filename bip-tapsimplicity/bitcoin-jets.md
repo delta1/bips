@@ -114,13 +114,16 @@ Jets that expose individual fields of the spending transaction and of the Taproo
 ## Notes
 
 - `S T` (the option type `1 + T`) is used for indexed lookups that may be out of range and for
-  fields that may be absent. `input_annex_hash` and `current_annex_hash` return `S (S TWO^256)`
-  because both the presence of the annex and, before that, the validity of the index are optional.
+  fields that may be absent. `input_annex_hash` returns `S (S TWO^256)` because both the validity
+  of the index and the presence of the annex are optional, whereas `current_annex_hash` returns
+  `S TWO^256` (annex presence only).
 - `CTX8` is an opaque SHA-256 midstate ("context") type, used by `outpoint_hash` and
   `annex_hash` to build a hash incrementally.
 - `PUBKEY` is the type of a 256-bit x-only secp256k1 public key.
-- `sig_all_hash` is `SHA256(tx_hash ‖ tap_env_hash ‖ current_index)` and so commits to the whole
-  transaction, the current input's Taproot environment, and which input is being spent.
+- `sig_all_hash` is `SHA256(tx_hash ‖ tap_env_hash ‖ BE32(current_index))`, committing to the
+  transaction version, lock time, inputs (outpoints, sequences, and `0x50`-stripped annex hashes),
+  outputs, spent UTXOs, the current input's Taproot environment, and which input is being spent,
+  while excluding `scriptSig`s and other witness data.
 - The `build_tapleaf_simplicity`, `build_tapbranch`, and `build_taptweak` constructors let a
   program recompute Taproot commitments, which is required for covenant-style constructions.
 
