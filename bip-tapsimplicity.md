@@ -595,7 +595,7 @@ unupgraded nodes to accept it.
 The Simplicity language, its Coq and Haskell specifications, and the consensus C implementation:
 
 - <https://github.com/BlockstreamResearch/simplicity>
-- Bitcoin jets and transaction environment: <https://github.com/BlockstreamResearch/simplicity/tree/master/C/bitcoin>
+- Bitcoin jets and transaction environment: <https://github.com/BlockstreamResearch/simplicity/tree/a5ce00ccc542cba5afe8aaaa1d898280925646eb/C/bitcoin>
 
 The Bitcoin integration:
 
@@ -632,5 +632,5 @@ transaction environment, and the original Bitcoin integration are his work.
 This document is licensed under the [3-Clause BSD License](https://opensource.org/license/BSD-3-Clause).
 
 [simplicity-paper]: https://blockstream.com/simplicity.pdf
-[simplicity-tr]: https://github.com/BlockstreamResearch/simplicity/blob/pdf/Simplicity-TR.pdf
+[simplicity-tr]: https://github.com/BlockstreamResearch/simplicity/blob/8adafc9b55d694111c99fa11f90c7e48376ed1e5/Simplicity-TR.pdf
 [elements]: https://github.com/ElementsProject/elements/blob/b7fc5d080a7e9ccc0ef48c3ba11db243e794bdb0/src/script/interpreter.h#L282

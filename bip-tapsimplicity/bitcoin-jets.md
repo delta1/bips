@@ -127,7 +127,7 @@ Jets that expose individual fields of the spending transaction and of the Taproo
 - The `build_tapleaf_simplicity`, `build_tapbranch`, and `build_taptweak` constructors let a
   program recompute Taproot commitments, which is required for covenant-style constructions.
 
-[simplicity-tr]: https://github.com/BlockstreamResearch/simplicity/blob/pdf/Simplicity-TR.pdf
+[simplicity-tr]: https://github.com/BlockstreamResearch/simplicity/blob/8adafc9b55d694111c99fa11f90c7e48376ed1e5/Simplicity-TR.pdf
 [decode]: https://github.com/BlockstreamResearch/simplicity/blob/a5ce00ccc542cba5afe8aaaa1d898280925646eb/C/bitcoin/decodeBitcoinJets.inc
 [jets-c]: https://github.com/BlockstreamResearch/simplicity/blob/a5ce00ccc542cba5afe8aaaa1d898280925646eb/C/bitcoin/bitcoinJets.c
 [nodes]: https://github.com/BlockstreamResearch/simplicity/blob/a5ce00ccc542cba5afe8aaaa1d898280925646eb/C/bitcoin/primitiveJetNode.inc
