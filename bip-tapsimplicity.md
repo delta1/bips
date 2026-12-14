@@ -44,8 +44,8 @@ The following properties make Simplicity practical:
 - **Static resource bounds.** Simplicity has no loops or unbounded recursion, so an upper bound
   on the time and memory that an evaluation can consume is computed from the structure of the
   program before it runs. This removes the need for the per-operation accounting and sigop-style
-  budgets that Script uses. It also lets the party that commits to a program verify in advance
-  that any spend of the program is within the consensus limits.
+  budgets that Script uses. For programs without `disconnect`, it also lets the party that commits
+  to a program verify in advance that any spend of the program is within the consensus limits.
 - **Formal semantics.** The meaning of a Simplicity expression is defined denotationally in Coq.
   Programs, and the analyses applied to them, can be reasoned about with proof assistants instead
   of by reading the interpreter source.
@@ -55,9 +55,10 @@ The following properties make Simplicity practical:
   that is taken.
 - **Jets.** Common subexpressions are recognised by their Merkle root and evaluated by verified
   native code instead of by traversal of the combinators. A jet's semantics are specified in
-  Simplicity, so it changes only the cost of evaluation, not the meaning of a program.
-  This keeps a general-purpose language practical to validate at scale, because expensive
-  primitives such as hashing and signature verification run at native speed.
+  Simplicity, so it preserves the denotational semantics of the expression it replaces while
+  changing its cost (and its CMR, which is observable if substituted inside a `disconnect`ed
+  subexpression). This keeps a general-purpose language practical to validate at scale, because
+  expensive primitives such as hashing and signature verification run at native speed.
 
 ## Specification
 
@@ -185,10 +186,10 @@ Signatures and other spend-time inputs are supplied by the `witness` combinator:
 
 Semantically, `witness b` is the constant function that returns `b`. Its CMR does not commit to
 `b`, so a spender chooses witness values at redemption time without a change to the commitment of
-the program. Every Simplicity type is finite, and the number of `witness` nodes is fixed at
-commitment time, so the amount of witness data that a program can consume is bounded when the
-program is committed. Type inference assigns each `witness` node the smallest type consistent with
-its use, so a witness value cannot be padded with unused data.
+the program. Every Simplicity type is finite, so for programs without `disconnect` the number of
+`witness` nodes is fixed at commitment time and the amount of witness data that a program can
+consume is bounded when the program is committed. Type inference assigns each `witness` node the
+smallest type consistent with its use, so a witness value cannot be padded with unused data.
 
 #### Words and jets
 
@@ -200,8 +201,10 @@ Two further node kinds appear only in the DAG representation:
 - A **jet** is a special node whose semantics are specified in Simplicity — together with
   primitives, which allow transaction introspection — and which is implemented in C. Using a
   formally verified C compiler (CompCert), a jet's implementation can be proved functionally
-  equivalent (equal on all inputs) to its specification. A jet therefore changes only the cost
-  of evaluation, not the semantics of the language.
+  equivalent (equal on all inputs) to its specification. A jet therefore preserves the
+  denotational semantics of the expression it replaces, though substituting a jet changes the
+  node's CMR (which is observable if done inside a `disconnect`ed subexpression `t`, changing
+  `#(t)` seen by `s`).
 
 #### Delegation
 
