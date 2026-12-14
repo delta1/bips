@@ -568,7 +568,11 @@ and a new cost. Such a change is narrower than a new opcode. The behaviour of a 
 determined by the Simplicity expression that it replaces, which is already valid and already has
 semantics. Review therefore concerns the correctness of the implementation and the fairness of
 its cost, not the merits of a new capability. This proposal fixes the jet set to the one defined
-by the reference implementation. Any extension is a separate proposal.
+by the reference implementation. In particular, for the secp256k1 jets that return Jacobian
+coordinates (addition, doubling, and scalar multiplication), the exact `(X, Y, Z)` representation
+produced by the reference implementation is consensus-critical — an equivalent projective
+rescaling of the same curve point is observable by programs and is not interchangeable. Any
+extension is a separate proposal.
 
 ## Backward Compatibility
 
