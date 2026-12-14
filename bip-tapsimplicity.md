@@ -53,11 +53,11 @@ The following properties make Simplicity practical:
   Unused branches are replaced by their hashes at spending time, and repeated subexpressions are
   transmitted once. This limits the on-chain size of large programs and reveals only the branch
   that is taken.
-- **Jets.** Common subexpressions are recognised by their Merkle root and evaluated by verified
-  native code instead of by traversal of the combinators. A jet's semantics are specified in
-  Simplicity, so it preserves the denotational semantics of the expression it replaces while
-  changing its cost (and its CMR, which is observable if substituted inside a `disconnect`ed
-  subexpression). This keeps a general-purpose language practical to validate at scale, because
+- **Jets.** Common subexpressions are encoded explicitly by jet code and evaluated by native code
+  (which can be formally proved equivalent to its specification) instead of by traversal of the
+  combinators. A jet's semantics are specified in Simplicity, so it preserves the denotational
+  semantics of the expression it replaces while changing its cost (and its CMR, which is
+  observable if substituted inside a `disconnect`ed subexpression). This keeps a general-purpose language practical to validate at scale, because
   expensive primitives such as hashing and signature verification run at native speed.
 
 ## Specification
