@@ -144,10 +144,8 @@ children. Because the CMR is defined structurally, intermediate results are shar
 The CMR does not commit to the types of the expression.
 
 A second recursive hash, the _identity hash_, additionally commits to the inferred types and to
-witness values. Two nodes have the same identity hash exactly when they denote the same
-subexpression at the same type with the same witness data. The identity hash is used by the
-sharing check of the validation algorithm, which rejects programs whose subexpressions are not
-maximally shared.
+witness values. The identity hash is used by the sharing check of the validation algorithm
+(step 9), which rejects programs in which any two nodes have the same identity hash.
 
 #### Assertions, hidden nodes, and pruning
 
